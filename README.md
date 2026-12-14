@@ -1,6 +1,6 @@
 # ttlbreach
 
-****PII 字段的 TTL 是 null（永久保留）、或实际留存超过策略上限？ttlbreach 把字段清单与策略对账，把超期与无删除路径的字段逐条点名。**** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
+**PII 字段的 TTL 是 null（永久保留）、或实际留存超过策略上限？ttlbreach 把字段清单与策略对账，把超期与无删除路径的字段逐条点名。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
 
