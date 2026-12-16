@@ -31,7 +31,7 @@ def audit_text(text: str, source: str = "manifest.json") -> Report:
         r = Report()
         r.errors.append(str(exc))
         return r
-    cap = data.get("policy_max_ttl_days", 0)
+    cap = data.get("policy_max_ttl_days") or 0
     findings = []
     for i, f in enumerate(data.get("fields", []), 1):
         name = str(f.get("name", ""))
