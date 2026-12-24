@@ -6,20 +6,26 @@
 
 ```bash
 cd ttlbreach
-python -m pip install -e .
+python -m pip install "ttlbreach @ git+https://github.com/xuange-hu/ttlbreach@v1"
 python -m ttlbreach --manifest config/manifest.json
 python -m ttlbreach --manifest config/manifest.json --format json
 python -m ttlbreach --manifest config/manifest.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 ttlbreach report
   scanned   : 3
   findings  : 4
-  [critical  ] TB001 manifest.json:1 pii retained forever
+  [critical] TB001 manifest.json:1 pii retained forever
              evidence: field=user_phone ttl=null delete=null
+  [high    ] TB002 manifest.json:2 ttl exceeds policy cap
+             evidence: field=user_email ttl=365 cap=90
+  [high    ] TB003 manifest.json:3 no deletion path
+             evidence: field=contact_address delete=none
+  [medium  ] TB004 manifest.json:3 unmarked pii by name
+             evidence: field=contact_address pii=false by name
 ```
 
 ## 规则表
